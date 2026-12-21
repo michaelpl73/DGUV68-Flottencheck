@@ -338,7 +338,7 @@ canvas#signature{display:block;width:100%;height:144px;background:#f7f6f2;border
   </div>
 </div>
 
-<p class="footer">Die App unterstützt die betriebliche Organisation. Prüfumfang und Prozesse sind mit Gefährdungsbeurteilung, Betriebsanweisung und Herstellerangaben abzugleichen.</p>
+<p class="footer">Die App unterstützt die betriebliche Organisation. Prüfumfang und Prozesse sind mit Gefährdungsbeurteilung, Betriebsanweisung und Herstellerangaben abzugleichen.<br><span class="ver">Version 2026-12-21.2</span></p>
 </main>
 <script>
 /* Lucide-Icons (ISC-Lizenz), inline, damit sie offline funktionieren */
@@ -448,8 +448,14 @@ $('#exportData').onclick=()=>downloadFile(new File([JSON.stringify({fleet,record
 
 $('#datetime').value=now();$('#inspector').value=localStorage.getItem('ffz_inspector')||'';$('#rememberInspector').checked=!!$('#inspector').value;applySettings();fillSelects();renderChecklist();renderDashboard();
 
-/* Offline-Betrieb: sw.js war vorhanden, wurde aber nie angemeldet */
-if('serviceWorker'in navigator&&isSecureContext&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* Offline-Betrieb und Updates. Beim Öffnen und bei jeder Rückkehr in den Vordergrund
+   wird nach einer neuen sw.js gesucht. Übernimmt ein neuer Service Worker, lädt die
+   Seite einmal neu, damit sofort die neue Version zu sehen ist. */
+if('serviceWorker'in navigator&&isSecureContext&&/^https?:$/.test(location.protocol)){
+  const hadController=!!navigator.serviceWorker.controller;let reloaded=false;
+  navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})})}).catch(()=>{});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadController||reloaded)return;reloaded=true;location.reload()});
+}
 </script>
 </body>
 </html>
