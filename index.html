@@ -1,38 +1,455 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101827"><link rel="manifest" href="manifest.webmanifest"><title>DGUV 68 Flottencheck Pro</title><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><style>
-:root{--bg:#08111f;--card:#111d31;--line:#30415e;--text:#f7f9fc;--muted:#a9b5c8;--amber:#f7b928;--green:#16a36a;--red:#d83d48;--blue:#2785d8}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,Segoe UI,sans-serif}.shell{max-width:900px;margin:auto;padding:12px 12px 90px}header{position:sticky;top:0;z-index:20;background:#08111fee;border-bottom:1px solid #263650;backdrop-filter:blur(8px)}.head{max-width:900px;margin:auto;padding:12px;display:flex;align-items:center;gap:12px}.brand{width:46px;height:46px;border-radius:13px;background:var(--amber);color:#111827;display:grid;place-items:center;font-weight:900;font-size:20px}h1{font-size:18px;margin:0}small,.muted{color:var(--muted)}nav{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}.tab,button{border:0;border-radius:11px;padding:12px;font-weight:750;cursor:pointer}.tab{background:#22314a;color:white;font-size:12px}.tab.on,.primary{background:var(--amber);color:#111827}.secondary{background:#2b3c58;color:white}.success{background:var(--green);color:white}.danger{background:var(--red);color:white}.info{background:var(--blue);color:white}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin:11px 0}.card h2{font-size:17px;margin:0 0 11px}.card h3{font-size:15px;margin:0 0 7px}.grid{display:grid;gap:10px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.stats{grid-template-columns:repeat(4,1fr)}.stat{background:#0b1526;border:1px solid var(--line);border-radius:13px;padding:14px}.stat b{font-size:25px;display:block}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}label{display:block;color:var(--muted);font-size:12px;margin:7px 0 4px}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:#0a1424;color:white;font:inherit}.hide{display:none!important}.pill{border-radius:999px;padding:5px 9px;font-size:11px;font-weight:800}.okbg{background:#0c5f42}.badbg{background:#78252e}.warnbg{background:#75580b}.item{border:1px solid var(--line);border-radius:13px;padding:12px;margin:8px 0}.choice{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.choice button{background:#263751;color:white;border:1px solid var(--line)}.choice .on.ok{background:var(--green)}.choice .on.bad{background:var(--red)}.status{border-radius:13px;padding:13px;font-weight:850;margin-top:10px}.status.wait{background:#263751}.status.good{background:#0c5f42}.status.bad{background:#78252e}.photo{max-width:180px;max-height:120px;border-radius:8px;margin-top:8px}.fleet{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.vehicle{background:#0b1526;border:1px solid var(--line);border-radius:13px;padding:12px}.vehicle.selected{border:2px solid var(--amber)}canvas#signature{width:100%;height:130px;background:white;border-radius:10px;touch-action:none}.scanbox video{width:100%;min-height:220px;background:black;border-radius:12px}.quick{position:fixed;inset:0;background:#06101df5;z-index:50;padding:18px;overflow:auto}.quickin{max-width:560px;margin:8vh auto}.quick .qtitle{font-size:24px}.qdesc{color:var(--muted);margin:10px 0 20px}.qbuttons{display:grid;grid-template-columns:1fr 1fr;gap:12px}.qbuttons button{padding:22px;font-size:18px}.label{background:white;color:#111;padding:15px;border-radius:12px;text-align:center}.open-defect{border:2px solid var(--red)}.training{background:#473613;color:#ffe9a8;border:1px solid #8a6a20;padding:9px;border-radius:10px}.footer{color:var(--muted);font-size:11px;margin-top:18px}@media(max-width:700px){nav{grid-template-columns:repeat(3,1fr)}.g2,.g3,.stats,.fleet{grid-template-columns:1fr 1fr}}@media(max-width:480px){.g2,.g3,.stats,.fleet{grid-template-columns:1fr}.shell{padding:8px 8px 80px}}
-</style></head><body><header><div class="head"><div class="brand">§9</div><div><h1>DGUV 68 Flottencheck Pro</h1><small>Tägliche Einsatzkontrolle Flurförderzeuge</small></div></div></header><main class="shell"><div id="trainingBanner" class="training hide"><b>Schulungsmodus aktiv:</b> Prüfungen werden getrennt gespeichert und nicht zur betrieblichen Ablage angeboten.</div><nav><button class="tab on" data-tab="dashboard">Übersicht</button><button class="tab" data-tab="check">Prüfung</button><button class="tab" data-tab="fleet">Fuhrpark</button><button class="tab" data-tab="defects">Mängel</button><button class="tab" data-tab="labels">QR-Etikett</button><button class="tab" data-tab="settings">Einstellungen</button></nav>
-<section id="dashboard"><div class="grid stats"><div class="stat"><small>Fahrzeuge</small><b id="stVehicles">0</b></div><div class="stat"><small>Offene Mängel</small><b id="stDefects">0</b></div><div class="stat"><small>Prüfungen</small><b id="stChecks">0</b></div><div class="stat"><small>Heute geprüft</small><b id="stToday">0</b></div></div><div class="card"><h2>Fahrzeugstatus</h2><div id="dashFleet"></div></div><div class="card"><h2>Letzte Prüfungen</h2><div id="history"></div></div></section>
-<section id="check" class="hide"><div class="card"><div class="row spread"><h2>1. Fahrzeug identifizieren</h2><span id="scanPill" class="pill warnbg">Nicht identifiziert</span></div><div class="row"><button id="scanBtn" class="primary">QR-Code scannen</button><button id="stopBtn" class="secondary">Scanner stoppen</button></div><div id="scanner" class="scanbox hide"><video id="video" playsinline muted></video><p class="muted">Kamera auf QR-Code richten.</p></div><label>Fahrzeug</label><select id="vehicleSelect"></select><input id="manualVehicle" class="hide" placeholder="Fahrzeug-ID manuell eingeben"><div id="vehicleInfo" class="muted"></div></div>
-<div class="card"><h2>2. Prüfdaten</h2><div class="grid g3"><div><label>Fahrer / Prüfer</label><input id="inspector"></div><div><label>Datum und Uhrzeit</label><input id="datetime" type="datetime-local"></div><div><label>Betriebsstunden</label><input id="hours" type="number" step="0.1"></div></div><label><input id="rememberInspector" type="checkbox" style="width:auto"> Prüfer auf diesem Gerät merken</label></div>
-<div class="card"><div class="row spread"><h2>3. Fahrzeugabhängige Prüfliste</h2><button id="quickStart" class="info">Geführte Schnellprüfung</button></div><div id="checkItems"></div><div id="checkStatus" class="status wait">Noch keine Prüfung begonnen</div></div>
-<div class="card"><h2>4. Unterschrift</h2><canvas id="signature"></canvas><div class="row"><button id="clearSig" class="secondary">Löschen</button><button id="finish" class="primary">Prüfung abschließen</button></div></div><div id="exportPanel" class="card hide"><h2>Protokoll erstellt</h2><div class="row"><button id="fixedUpload" class="success">Zur festen Ablage</button><button id="share" class="info">Teilen / OneDrive</button><button id="download" class="secondary">HTML herunterladen</button><button id="printReport" class="secondary">Drucken / PDF</button></div></div></section>
-<section id="fleet" class="hide"><div class="card"><h2>Fahrzeug-Stammdaten</h2><div class="grid g2"><div><label>ID / Inventarnummer</label><input id="fId"></div><div><label>Bezeichnung</label><input id="fName"></div><div><label>Seriennummer</label><input id="fSerial"></div><div><label>Standort</label><input id="fSite"></div><div><label>Fahrzeugtyp</label><select id="fType"><option value="elektro">Elektrostapler</option><option value="treibgas">Treibgasstapler</option><option value="diesel">Dieselstapler</option><option value="mitgaenger">Mitgängergerät</option><option value="schubmast">Schubmaststapler</option></select></div><div><label>Antriebsart / Zusatzinfo</label><input id="fPower"></div></div><div class="row" style="margin-top:10px"><button id="saveVehicle" class="primary">Fahrzeug speichern</button><button id="cancelVehicle" class="secondary">Eingabe leeren</button></div></div><div class="card"><h2>Fuhrpark</h2><div id="fleetList" class="fleet"></div></div></section>
-<section id="defects" class="hide"><div class="card"><h2>Offene Mängel / Fahrzeugsperren</h2><div id="defectList"></div></div></section>
-<section id="labels" class="hide"><div class="card"><h2>QR-Etikett 101 × 54 mm</h2><label>Fahrzeug</label><select id="labelVehicle"></select><div class="row" style="margin-top:10px"><button id="makeQr" class="primary">QR-Code erzeugen</button><button id="printLabel" class="secondary">Etikett drucken</button></div><div id="labelOut" class="label hide"><strong id="labelTitle"></strong><div id="qrCode" style="display:flex;justify-content:center;margin:14px"></div></div></div></section>
-<section id="settings" class="hide"><div class="card"><h2>Betriebseinstellungen</h2><label>Betrieb</label><input id="company"><label>Standardstandort</label><input id="defaultSite"><label>Fester OneDrive-/SharePoint-Upload-Link</label><input id="uploadLink" type="url" placeholder="https://..."><label><input id="scanRequired" type="checkbox" style="width:auto"> Prüfung nur nach QR-Scan freigeben</label><label><input id="trainingMode" type="checkbox" style="width:auto"> Schulungsmodus aktivieren</label><div class="row"><button id="saveSettings" class="primary">Einstellungen speichern</button><button id="exportData" class="secondary">Datensicherung exportieren</button></div><p id="settingsMsg" class="muted"></p></div></section>
-<div id="quickOverlay" class="quick hide"><div class="quickin"><small id="qProgress"></small><h2 id="qTitle" class="qtitle"></h2><div id="qDesc" class="qdesc"></div><div class="qbuttons"><button id="qOk" class="success">✓ i. O.</button><button id="qBad" class="danger">✕ Mangel</button></div><button id="qClose" class="secondary" style="margin-top:18px;width:100%">Abbrechen</button></div></div><div class="footer">Die App unterstützt die betriebliche Organisation. Prüfumfang und Prozesse sind mit Gefährdungsbeurteilung, Betriebsanweisung und Herstellerangaben abzugleichen.</div></main>
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1114">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>DGUV 68 Flottencheck Pro</title>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{
+  /* Grafit, leicht kühl. Flächen bleiben neutral, Farbe trägt nur der Status. */
+  --bg:#0f1114;--s1:#16191d;--s2:#1c2025;--s3:#252a31;--field:#0c0e11;
+  --line:rgba(226,232,240,.08);--line2:rgba(226,232,240,.14);
+  --t1:#eceff3;--t2:#a3abb6;--t3:#7f8894;
+  /* Sicherheitsgelb: genau eine Hauptaktion pro Ansicht, Fokus, Warnstreifen */
+  --acc:#f2c230;--acc-hi:#f6cf55;--acc-ink:#16181b;
+  --ok:#4cb584;--ok-bg:rgba(76,181,132,.12);--ok-line:rgba(76,181,132,.36);--ok-solid:#25784f;
+  --bad:#ef6a70;--bad-bg:rgba(239,106,112,.12);--bad-line:rgba(239,106,112,.4);--bad-solid:#bf3b43;
+  --note:#f0d27e;--note-bg:rgba(242,194,48,.08);--note-line:rgba(242,194,48,.26);
+  --stripe:repeating-linear-gradient(-45deg,var(--acc) 0 6px,#16181b 6px 12px);
+  --mono:ui-monospace,"Cascadia Mono","SF Mono",Consolas,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--t1);font:400 15px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}
+.hide{display:none!important}
+.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* Kopf */
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.head{max-width:900px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.brand{width:36px;height:36px;border-radius:8px;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-weight:600;font-size:15px;letter-spacing:.01em}
+h1{font-size:16px;font-weight:500;line-height:1.25}
+.sub{color:var(--t3);font-size:13px}
+
+.shell{max-width:900px;margin:auto;padding:16px 16px 96px}
+
+/* Navigation */
+nav{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:4px;margin-bottom:16px;background:var(--s1);border:1px solid var(--line);border-radius:12px}
+.tab{display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 8px;border:0;border-radius:8px;background:transparent;color:var(--t2);font:500 13px/1.2 inherit;cursor:pointer;transition:background-color .12s var(--ease),color .12s var(--ease)}
+.tab .i{width:16px;height:16px}
+.tab:hover{color:var(--t1);background:var(--s2)}
+.tab.on{background:var(--s3);color:var(--t1);box-shadow:inset 0 0 0 1px var(--line2)}
+
+/* Flächen */
+.card{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:12px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.card h2{font-size:16px;font-weight:500;display:flex;align-items:center;gap:12px}
+.card-head h2{margin:0}
+.card>h2{margin-bottom:16px}
+.step{font:500 12px/1 var(--mono);color:var(--t3);width:24px;height:24px;border:1px solid var(--line2);border-radius:6px;display:grid;place-items:center}
+.muted{color:var(--t3)}
+.meta{color:var(--t3);font-size:13px}
+.empty{color:var(--t3);font-size:14px;padding:8px 0}
+
+/* Kennzahlen */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--s1);border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
+.stat{padding:16px 20px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat small{display:block;color:var(--t2);font-size:13px;margin-bottom:4px}
+.stat b{font-size:28px;font-weight:500;line-height:1.15}
+.stat b.alarm{color:var(--bad)}
+.stat .of{font-size:15px;color:var(--t3);font-weight:400;margin-left:4px}
+
+/* Zeilen: Fahrzeugstatus, Historie, Fuhrpark */
+.list{display:flex;flex-direction:column;gap:8px}
+.vrow{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:12px 16px;min-height:64px;background:var(--s2);border:1px solid var(--line);border-radius:8px}
+.hrow{grid-template-columns:auto 1fr auto auto}
+.vname{font-weight:500;line-height:1.3}
+.plate-id{font:500 13px/1 var(--mono);color:var(--t1);background:var(--field);border:1px solid var(--line2);border-radius:6px;padding:8px;min-width:72px;text-align:center;letter-spacing:.02em}
+/* Erkennungszeichen: Warnstreifen nur an gesperrten Fahrzeugen und am Mangel-Status */
+.blocked{border-color:var(--bad-line);padding-left:20px;overflow:hidden}
+.blocked::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--stripe)}
+
+/* Status-Marken */
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--t2);white-space:nowrap}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.tag.ok{color:var(--ok)}
+.tag.bad{color:var(--bad)}
+.tag.none{color:var(--t3)}
+.tag.train{color:var(--note)}
+
+/* Buttons */
+button{font:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 16px;border-radius:8px;border:1px solid transparent;font-size:15px;font-weight:500;cursor:pointer;transition:background-color .12s var(--ease),border-color .12s var(--ease),color .12s var(--ease),transform .08s var(--ease)}
+.btn:active{transform:scale(.98)}
+.primary{background:var(--acc);color:var(--acc-ink)}
+.primary:hover{background:var(--acc-hi)}
+.secondary{background:var(--s3);color:var(--t1);border-color:var(--line2)}
+.secondary:hover{background:#2d333b}
+.ghost{background:transparent;color:var(--t2)}
+.ghost:hover{background:var(--s3);color:var(--t1)}
+.ghost.warn{color:var(--bad)}
+.icon-btn{min-height:40px;width:40px;padding:0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.actions{margin-top:16px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* Formulare */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+label{display:block;color:var(--t2);font-size:13px;margin:0 0 6px}
+.field+.field,.grid+.check,.field+.check,.check+.check{margin-top:12px}
+input,select,textarea{width:100%;min-height:44px;border:1px solid var(--line2);border-radius:8px;padding:10px 12px;background:var(--field);color:var(--t1);font:inherit;transition:border-color .12s var(--ease)}
+textarea{resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
+input::placeholder,textarea::placeholder{color:var(--t3)}
+input[type=file]{padding:8px;color:var(--t2)}
+input[type=file]::file-selector-button{font:inherit;font-size:14px;color:var(--t1);background:var(--s3);border:1px solid var(--line2);border-radius:6px;padding:4px 12px;margin-right:12px;cursor:pointer}
+.check{display:flex;align-items:center;gap:12px;color:var(--t2);font-size:14px;margin:0;cursor:pointer;min-height:32px}
+.check input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--acc)}
+#vehicleInfo{margin-top:12px;color:var(--t2);font-size:14px}
+#vehicleInfo:empty{display:none}
+
+/* Prüfliste */
+.item{background:var(--s2);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:8px}
+.item h3{font-size:15px;font-weight:500;display:flex;gap:8px}
+.item h3 .n{font-family:var(--mono);color:var(--t3);font-weight:400;min-width:20px}
+.item .desc{color:var(--t3);font-size:13px;margin:4px 0 0 28px}
+.item.is-bad{border-color:var(--bad-line)}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.choice button{background:var(--s3);color:var(--t2);border-color:var(--line)}
+.choice button:hover{color:var(--t1);border-color:var(--line2)}
+.choice .on.ok{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok)}
+.choice .on.bad{background:var(--bad-bg);border-color:var(--bad-line);color:var(--bad)}
+.defectFields{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.photo{display:block;max-width:180px;max-height:120px;border-radius:6px;margin-top:8px;border:1px solid var(--line2)}
+
+.status{position:relative;display:flex;align-items:center;gap:12px;border-radius:8px;padding:12px 16px;margin-top:12px;font-weight:500;border:1px solid var(--line);background:var(--s2);color:var(--t2)}
+.status.good{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok)}
+.status.bad{background:var(--bad-bg);border-color:var(--bad-line);color:var(--bad);padding-left:24px;overflow:hidden}
+.status.bad::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--stripe)}
+
+/* Unterschrift: Papier auf dunkler Fläche */
+.sigwrap{position:relative}
+canvas#signature{display:block;width:100%;height:144px;background:#f7f6f2;border-radius:8px;touch-action:none;cursor:crosshair}
+.sigline{position:absolute;left:16px;right:16px;bottom:32px;border-top:1px solid #c9c6bd;pointer-events:none}
+.sighint{position:absolute;left:16px;bottom:12px;font-size:12px;color:#8b877d;pointer-events:none}
+
+.scanbox{margin:16px 0}
+.scanbox video{display:block;width:100%;min-height:220px;background:#000;border-radius:8px}
+.scanbox p{margin-top:8px;font-size:13px;color:var(--t3)}
+
+.training{display:flex;gap:12px;align-items:flex-start;background:var(--note-bg);color:var(--note);border:1px solid var(--note-line);padding:12px 16px;border-radius:8px;margin-bottom:12px;font-size:14px}
+.training b{font-weight:500}
+
+/* Mängel */
+.defect{display:block;padding:16px 16px 16px 24px}
+.defect .top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.defect p{margin:8px 0 4px}
+.defect .resolve{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:16px}
+
+/* Fuhrpark */
+.fleet{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.vehicle{position:relative;background:var(--s2);border:1px solid var(--line);border-radius:8px;padding:16px}
+.vehicle .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.vehicle .vname{margin-bottom:4px}
+.vehicle.blocked{padding-left:24px}
+
+/* QR-Etikett: Vorschau wie das gedruckte Schild, 101 × 54 mm */
+.plate{display:grid;grid-template-columns:43fr 48fr;gap:5%;align-items:center;width:100%;max-width:404px;aspect-ratio:101/54;margin-top:16px;padding:4% 5%;background:#fbfaf6;color:#111;border-radius:6px;box-shadow:0 1px 0 rgba(255,255,255,.04),0 8px 24px rgba(0,0,0,.35)}
+.plate #qrCode{width:100%;aspect-ratio:1}
+.plate #qrCode canvas,.plate #qrCode img{width:100%!important;height:auto!important;display:block}
+.plate .pn{font:600 clamp(14px,4vw,18px)/1.2 Arial,sans-serif}
+.plate .pi{font:600 clamp(13px,3.6vw,16px)/1.2 var(--mono);margin-top:8px}
+.plate-cap{margin-top:12px;font-size:13px;color:var(--t3)}
+
+/* Geführte Schnellprüfung */
+.quick{position:fixed;inset:0;background:var(--bg);z-index:50;padding:24px 16px;overflow:auto}
+.quickin{max-width:560px;margin:8vh auto 0}
+.qprog{display:flex;justify-content:space-between;color:var(--t3);font-size:13px;margin-bottom:8px}
+.qbar{height:4px;background:var(--s3);border-radius:2px;overflow:hidden;margin-bottom:32px}
+.qbar span{display:block;height:100%;background:var(--t2);transform-origin:left;transition:transform .2s var(--ease)}
+.qtitle{font-size:24px;font-weight:500;line-height:1.25}
+.qdesc{color:var(--t2);margin:12px 0 32px;font-size:16px}
+.qbuttons{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qbuttons .btn{min-height:96px;font-size:18px;flex-direction:column;gap:8px}
+.qbuttons .i{width:28px;height:28px}
+#qOk{background:var(--ok-solid);color:#fff}
+#qOk:hover{background:#2a8659}
+#qBad{background:var(--bad-solid);color:#fff}
+#qBad:hover{background:#cc444c}
+#qClose{width:100%;margin-top:16px}
+
+.footer{color:var(--t3);font-size:12px;margin-top:24px;max-width:640px}
+
+@media(max-width:700px){
+  nav{grid-template-columns:repeat(3,1fr)}
+  .g3,.fleet{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(3){border-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media(max-width:480px){
+  .shell{padding:12px 12px 80px}
+  .head{padding:12px}
+  .card{padding:16px}
+  .tab{flex-direction:column;gap:4px;min-height:52px;font-size:12px}
+  .g2,.g3,.fleet,.defect .resolve{grid-template-columns:1fr}
+  .stat{padding:12px 16px}
+  .stat b{font-size:24px}
+  .vrow{grid-template-columns:auto 1fr;padding:12px}
+  .vrow .tag{grid-column:2}
+  .hrow .icon-btn{grid-column:2;justify-self:start;width:auto;padding:0 12px}
+  .hrow .icon-btn::after{content:"Exportieren";font-size:14px}
+  .actions .btn{flex:1 1 100%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{header,nav{display:none}}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="brand" aria-hidden="true">§9</div><div><h1>DGUV 68 Flottencheck Pro</h1><div class="sub">Tägliche Einsatzkontrolle Flurförderzeuge</div></div></div></header>
+<main class="shell">
+<div id="trainingBanner" class="training hide"><span data-i="info"></span><div><b>Schulungsmodus aktiv</b> · Prüfungen werden getrennt gespeichert und nicht zur betrieblichen Ablage angeboten</div></div>
+<nav>
+  <button class="tab on" data-tab="dashboard" data-i="grid">Übersicht</button>
+  <button class="tab" data-tab="check" data-i="clipboard">Prüfung</button>
+  <button class="tab" data-tab="fleet" data-i="forklift">Fuhrpark</button>
+  <button class="tab" data-tab="defects" data-i="alert">Mängel</button>
+  <button class="tab" data-tab="labels" data-i="qr">QR-Etikett</button>
+  <button class="tab" data-tab="settings" data-i="sliders">Einstellungen</button>
+</nav>
+
+<section id="dashboard">
+  <div class="stats">
+    <div class="stat"><small>Fahrzeuge</small><b id="stVehicles">0</b></div>
+    <div class="stat"><small>Offene Mängel</small><b id="stDefects">0</b></div>
+    <div class="stat"><small>Prüfungen</small><b id="stChecks">0</b></div>
+    <div class="stat"><small>Heute geprüft</small><b><span id="stToday">0</span><span class="of" id="stTodayOf"></span></b></div>
+  </div>
+  <div class="card"><h2>Fahrzeugstatus</h2><div id="dashFleet" class="list"></div></div>
+  <div class="card"><h2>Letzte Prüfungen</h2><div id="history" class="list"></div></div>
+</section>
+
+<section id="check" class="hide">
+  <div class="card">
+    <div class="card-head"><h2><span class="step">1</span>Fahrzeug identifizieren</h2><span id="scanPill" class="tag none">Nicht identifiziert</span></div>
+    <div class="row"><button id="scanBtn" class="btn secondary" data-i="scan">QR-Code scannen</button><button id="stopBtn" class="btn ghost">Scanner stoppen</button></div>
+    <div id="scanner" class="scanbox hide"><video id="video" playsinline muted></video><p>Kamera auf den QR-Code am Fahrzeug richten</p></div>
+    <div class="field" style="margin-top:16px"><label for="vehicleSelect">Fahrzeug</label><select id="vehicleSelect"></select></div>
+    <input id="manualVehicle" class="hide" style="margin-top:8px" placeholder="Fahrzeug-ID" aria-label="Fahrzeug-ID manuell">
+    <div id="vehicleInfo"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="step">2</span>Prüfdaten</h2>
+    <div class="grid g3">
+      <div><label for="inspector">Fahrer / Prüfer</label><input id="inspector" autocomplete="name"></div>
+      <div><label for="datetime">Datum und Uhrzeit</label><input id="datetime" type="datetime-local"></div>
+      <div><label for="hours">Betriebsstunden</label><input id="hours" type="number" step="0.1" inputmode="decimal"></div>
+    </div>
+    <label class="check" style="margin-top:12px"><input id="rememberInspector" type="checkbox">Prüfer auf diesem Gerät merken</label>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2><span class="step">3</span>Fahrzeugabhängige Prüfliste</h2><button id="quickStart" class="btn secondary" data-i="play">Geführte Schnellprüfung</button></div>
+    <div id="checkItems"></div>
+    <div id="checkStatus" class="status">Noch keine Prüfung begonnen</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="step">4</span>Unterschrift</h2>
+    <div class="sigwrap"><canvas id="signature" aria-label="Unterschriftsfeld"></canvas><div class="sigline"></div><div class="sighint">Mit Finger, Stift oder Maus unterschreiben</div></div>
+    <div class="row actions"><button id="finish" class="btn primary" data-i="check">Prüfung abschließen</button><button id="clearSig" class="btn ghost">Unterschrift löschen</button></div>
+  </div>
+
+  <div id="exportPanel" class="card hide">
+    <h2>Protokoll erstellt</h2>
+    <div class="row">
+      <button id="fixedUpload" class="btn primary" data-i="upload">Zur festen Ablage</button>
+      <button id="share" class="btn secondary" data-i="share">Teilen / OneDrive</button>
+      <button id="download" class="btn secondary" data-i="download">HTML herunterladen</button>
+      <button id="printReport" class="btn secondary" data-i="printer">Drucken / PDF</button>
+    </div>
+  </div>
+</section>
+
+<section id="fleet" class="hide">
+  <div class="card">
+    <h2 id="fleetFormTitle">Fahrzeug-Stammdaten</h2>
+    <div class="grid g2">
+      <div><label for="fId">ID / Inventarnummer</label><input id="fId"></div>
+      <div><label for="fName">Bezeichnung</label><input id="fName"></div>
+      <div><label for="fSerial">Seriennummer</label><input id="fSerial"></div>
+      <div><label for="fSite">Standort</label><input id="fSite"></div>
+      <div><label for="fType">Fahrzeugtyp</label><select id="fType"><option value="elektro">Elektrostapler</option><option value="treibgas">Treibgasstapler</option><option value="diesel">Dieselstapler</option><option value="mitgaenger">Mitgängergerät</option><option value="schubmast">Schubmaststapler</option></select></div>
+      <div><label for="fPower">Antriebsart / Zusatzinfo</label><input id="fPower"></div>
+    </div>
+    <div class="row actions"><button id="saveVehicle" class="btn primary">Fahrzeug speichern</button><button id="cancelVehicle" class="btn ghost">Eingabe leeren</button></div>
+  </div>
+  <div class="card"><h2>Fuhrpark</h2><div id="fleetList" class="fleet"></div></div>
+</section>
+
+<section id="defects" class="hide">
+  <div class="card"><h2>Offene Mängel und Fahrzeugsperren</h2><div id="defectList" class="list"></div></div>
+</section>
+
+<section id="labels" class="hide">
+  <div class="card">
+    <h2>QR-Etikett 101 × 54 mm</h2>
+    <label for="labelVehicle">Fahrzeug</label><select id="labelVehicle"></select>
+    <div class="row actions"><button id="makeQr" class="btn primary" data-i="qr">QR-Code erzeugen</button><button id="printLabel" class="btn secondary" data-i="printer">Etikett drucken</button></div>
+    <div id="labelOut" class="hide">
+      <div class="plate"><div id="qrCode"></div><div><div class="pn" id="labelTitle"></div><div class="pi" id="labelId"></div></div></div>
+      <p class="plate-cap">Im Druckdialog tatsächliche Größe (100 %) wählen</p>
+    </div>
+  </div>
+</section>
+
+<section id="settings" class="hide">
+  <div class="card">
+    <h2>Betriebseinstellungen</h2>
+    <div class="field"><label for="company">Betrieb</label><input id="company" autocomplete="organization"></div>
+    <div class="field"><label for="defaultSite">Standardstandort</label><input id="defaultSite"></div>
+    <div class="field"><label for="uploadLink">Fester OneDrive- oder SharePoint-Upload-Link</label><input id="uploadLink" type="url" placeholder="https://"></div>
+    <label class="check" style="margin-top:16px"><input id="scanRequired" type="checkbox">Prüfung nur nach QR-Scan freigeben</label>
+    <label class="check" style="margin-top:8px"><input id="trainingMode" type="checkbox">Schulungsmodus aktivieren</label>
+    <div class="row actions"><button id="saveSettings" class="btn primary">Einstellungen speichern</button><button id="exportData" class="btn secondary" data-i="download">Datensicherung exportieren</button></div>
+    <p id="settingsMsg" class="meta" style="margin-top:12px"></p>
+  </div>
+</section>
+
+<div id="quickOverlay" class="quick hide" role="dialog" aria-modal="true" aria-labelledby="qTitle">
+  <div class="quickin">
+    <div class="qprog"><span id="qProgress"></span><span id="qVehicle"></span></div>
+    <div class="qbar"><span id="qBar"></span></div>
+    <h2 id="qTitle" class="qtitle"></h2>
+    <div id="qDesc" class="qdesc"></div>
+    <div class="qbuttons"><button id="qOk" class="btn" data-i="check">i. O.</button><button id="qBad" class="btn" data-i="x">Mangel</button></div>
+    <button id="qClose" class="btn ghost">Abbrechen</button>
+  </div>
+</div>
+
+<p class="footer">Die App unterstützt die betriebliche Organisation. Prüfumfang und Prozesse sind mit Gefährdungsbeurteilung, Betriebsanweisung und Herstellerangaben abzugleichen.</p>
+</main>
 <script>
-const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>localStorage.setItem(k,JSON.stringify(v)),now=()=>{let d=new Date(Date.now()-new Date().getTimezoneOffset()*60000);return d.toISOString().slice(0,16)};
+/* Lucide-Icons (ISC-Lizenz), inline, damit sie offline funktionieren */
+const ICONS={
+grid:'<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+clipboard:'<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+forklift:'<path d="M12 12H5a2 2 0 0 0-2 2v5"/><circle cx="13" cy="19" r="2"/><circle cx="5" cy="19" r="2"/><path d="M8 19h3m5-17v17h6M6 12V7c0-1.1.9-2 2-2h3l5 5"/>',
+alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+qr:'<rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/>',
+sliders:'<path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/>',
+scan:'<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/>',
+play:'<path d="M6 3l14 9-14 9z"/>',
+check:'<path d="M20 6 9 17l-5-5"/>',
+x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/>',
+download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+share:'<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/>',
+printer:'<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/>',
+info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+circle:'<circle cx="12" cy="12" r="9"/>'
+};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||''}</svg>`;
+document.querySelectorAll('[data-i]').forEach(el=>el.insertAdjacentHTML('afterbegin',ic(el.dataset.i)));
+
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>localStorage.setItem(k,JSON.stringify(v)),localIso=(t=Date.now())=>new Date(t-new Date().getTimezoneOffset()*60000).toISOString(),now=()=>localIso().slice(0,16);
+const TYPES={elektro:'Elektrostapler',treibgas:'Treibgasstapler',diesel:'Dieselstapler',mitgaenger:'Mitgängergerät',schubmast:'Schubmaststapler',unbekannt:'Typ unbekannt'},typeName=t=>TYPES[t]||t||'';
+const dmy=d=>d.split('-').reverse().join('.');
+function fmt(s){if(!s)return '—';let [d,t]=String(s).split('T'),today=now().slice(0,10),yest=localIso(Date.now()-864e5).slice(0,10),day=d===today?'heute':d===yest?'gestern':dmy(d);return t?day+', '+t.slice(0,5)+' Uhr':day}
+function fmtFull(s){if(!s)return '—';let [d,t]=String(s).split('T');return dmy(d)+(t?', '+t.slice(0,5)+' Uhr':'')}
+const plural=(n,one,many)=>n+' '+(n===1?one:many);
+
 let fleet=load('ffz_fleet',[{id:'FFZ-01',name:'Elektrostapler',serial:'',site:'',type:'elektro',power:'Elektro'}]),records=load('ffz_records',[]),defects=load('ffz_defects',[]),settings=load('ffz_settings',{company:'',site:'',upload:'',scanRequired:false,training:false}),state={},selectedId='',scanned=false,lastRecord=null,editingId=null,stream=null,timer=null,signed=false,quickIndex=0,quickItems=[];
 const base=[['allgemein','Sichtprüfung und Allgemeinzustand','Chassis, Fahrerschutzdach, Gegengewicht, freie Sicht'],['reifen','Bereifung und Räder','Schäden, Fremdkörper, Radbefestigung, Luftdruck'],['hub','Hubgerüst, Gabelzinken und Hydraulik','Verformung, Risse, Arretierung, Hubketten, Leckagen'],['bremsen','Bremsanlage','Betriebs- und Feststellbremse'],['lenkung','Lenkung','Lenkspiel und Funktion'],['warnung','Warneinrichtungen und Beleuchtung','Hupe, Leuchten und Warnsysteme'],['rueckhalt','Rückhalte- und Sicherheitseinrichtungen','Gurt, Tür/Bügel, Not-Aus, Warnschilder, Traglastdiagramm']];
 const extras={elektro:[['energie','Batterie und elektrische Anlage','Ladezustand, Kabel, Stecker, Verriegelung und Beschädigungen']],treibgas:[['energie','Treibgasanlage','Gasflasche, Halterung, Leitungen und erkennbare Undichtigkeiten']],diesel:[['energie','Kraftstoff und Motorraum','Kraftstoffanlage, sichtbare Leckagen und Flüssigkeitsstände']],mitgaenger:[['deichsel','Deichsel und Deichselkopf','Sicherung, Rückstellfunktion, Notumkehr und Bedienelemente']],schubmast:[['schub','Schubmast und Führung','Schubfunktion, Rollen/Führungen und erkennbare Schäden'],['energie','Batterie und elektrische Anlage','Ladezustand, Kabel, Stecker und Verriegelung']]};
-function currentVehicle(){return fleet.find(x=>x.id===selectedId)}function itemsFor(v){return [...base,...(extras[v?.type]||[])]}function switchTab(id){document.querySelectorAll('main section').forEach(x=>x.classList.toggle('hide',x.id!==id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.tab===id));if(id==='dashboard')renderDashboard();if(id==='fleet')renderFleet();if(id==='defects')renderDefects();if(id==='labels')fillSelects()}document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+
+function currentVehicle(){return fleet.find(x=>x.id===selectedId)}
+function itemsFor(v){return [...base,...(extras[v?.type]||[])]}
+function switchTab(id){document.querySelectorAll('main section').forEach(x=>x.classList.toggle('hide',x.id!==id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.tab===id));if(id==='dashboard')renderDashboard();if(id==='fleet')renderFleet();if(id==='defects')renderDefects();if(id==='labels')fillSelects();if(id==='check')sizeSig()}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+
 function fillSelects(){const opts='<option value="">Fahrzeug wählen</option>'+fleet.map(v=>`<option value="${esc(v.id)}">${esc(v.id)} · ${esc(v.name)}</option>`).join('')+'<option value="__manual">Manuelle Eingabe</option>';$('#vehicleSelect').innerHTML=opts;$('#labelVehicle').innerHTML=opts.replace('<option value="__manual">Manuelle Eingabe</option>','');if(selectedId)$('#vehicleSelect').value=selectedId}
-function chooseVehicle(id,fromScan=false){selectedId=id;scanned=fromScan;$('#manualVehicle').classList.toggle('hide',id!=='__manual');let v=currentVehicle();$('#vehicleInfo').innerHTML=v?`<b>${esc(v.name)}</b> · S/N ${esc(v.serial||'—')} · ${esc(v.site||'kein Standort')} · ${esc(v.type)}`:'';$('#scanPill').textContent=fromScan?'Per QR identifiziert ✓':id?'Ausgewählt':'Nicht identifiziert';$('#scanPill').className='pill '+(fromScan?'okbg':id?'warnbg':'badbg');renderChecklist()}$('#vehicleSelect').onchange=e=>chooseVehicle(e.target.value,false);
-function renderChecklist(){let v=currentVehicle(),items=itemsFor(v);state={};items.forEach(x=>state[x[0]]={status:null,note:'',photo:''});$('#checkItems').innerHTML=items.map((x,i)=>`<div class="item" data-id="${x[0]}"><h3>${i+1}. ${x[1]}</h3><small>${x[2]}</small><div class="choice"><button class="ok">✓ i. O.</button><button class="bad">✕ Mangel</button></div><div class="defectFields hide"><label>Mangelbeschreibung *</label><textarea class="note" rows="2"></textarea><label>Foto aufnehmen</label><input class="photoInput" type="file" accept="image/*" capture="environment"><img class="photo hide"></div></div>`).join('');document.querySelectorAll('#checkItems .item').forEach(el=>{let id=el.dataset.id;el.querySelector('.ok').onclick=()=>setState(id,'ok',el);el.querySelector('.bad').onclick=()=>setState(id,'bad',el);el.querySelector('.note').oninput=e=>state[id].note=e.target.value;el.querySelector('.photoInput').onchange=e=>readPhoto(e,id,el)});updateStatus()}
-function readPhoto(e,id,el){let f=e.target.files[0];if(!f)return;let r=new FileReader;r.onload=()=>{state[id].photo=r.result;let im=el.querySelector('.photo');im.src=r.result;im.classList.remove('hide')};r.readAsDataURL(f)}function setState(id,status,el){state[id].status=status;el.querySelector('.ok').classList.toggle('on',status==='ok');el.querySelector('.bad').classList.toggle('on',status==='bad');el.querySelector('.defectFields').classList.toggle('hide',status!=='bad');updateStatus()}
-function updateStatus(){let a=Object.values(state),done=a.filter(x=>x.status).length,bad=a.filter(x=>x.status==='bad').length,el=$('#checkStatus');if(bad){el.className='status bad';el.textContent=`FAHRZEUG NICHT EINSATZBEREIT · ${bad} Mangel/Mängel · unverzüglich melden`}else if(a.length&&done===a.length){el.className='status good';el.textContent='Alle Prüfpunkte bewertet · keine Mängel festgestellt'}else{el.className='status wait';el.textContent=`Prüfung unvollständig · ${done} von ${a.length}`}}
-$('#quickStart').onclick=()=>{quickItems=[...document.querySelectorAll('#checkItems .item')];if(!quickItems.length)return alert('Bitte zuerst Fahrzeug wählen.');quickIndex=0;showQuick()};function showQuick(){if(quickIndex>=quickItems.length){$('#quickOverlay').classList.add('hide');return}let el=quickItems[quickIndex];$('#qProgress').textContent=`Prüfpunkt ${quickIndex+1} von ${quickItems.length}`;$('#qTitle').textContent=el.querySelector('h3').textContent;$('#qDesc').textContent=el.querySelector('small').textContent;$('#quickOverlay').classList.remove('hide')}$('#qOk').onclick=()=>{let el=quickItems[quickIndex];setState(el.dataset.id,'ok',el);quickIndex++;showQuick()};$('#qBad').onclick=()=>{let el=quickItems[quickIndex];setState(el.dataset.id,'bad',el);$('#quickOverlay').classList.add('hide');el.scrollIntoView({behavior:'smooth'});el.querySelector('.note').focus()};$('#qClose').onclick=()=>$('#quickOverlay').classList.add('hide');
-async function startScan(){if(!isSecureContext)return alert('Kamera benötigt HTTPS oder localhost.');if(!('BarcodeDetector'in window))return alert('Der Browser unterstützt den QR-Scanner nicht.');try{let det=new BarcodeDetector({formats:['qr_code']});stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});$('#video').srcObject=stream;await $('#video').play();$('#scanner').classList.remove('hide');timer=setInterval(async()=>{try{let r=await det.detect($('#video'));if(r.length){let id=r[0].rawValue.trim();let v=fleet.find(x=>x.id===id);if(!v){stopScan();return alert('QR-Code erkannt, Fahrzeug ist aber nicht im Fuhrpark angelegt: '+id)}$('#vehicleSelect').value=id;chooseVehicle(id,true);stopScan();navigator.vibrate?.(100)}}catch{}},300)}catch(e){alert('Kamera konnte nicht gestartet werden: '+e.message)}}function stopScan(){clearInterval(timer);stream?.getTracks().forEach(t=>t.stop());stream=null;$('#scanner').classList.add('hide')}$('#scanBtn').onclick=startScan;$('#stopBtn').onclick=stopScan;
-const cv=$('#signature'),ctx=cv.getContext('2d');function sizeSig(){let r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);ctx.lineWidth=2.5;ctx.lineCap='round';ctx.strokeStyle='#111'}sizeSig();let draw=false;cv.onpointerdown=e=>{draw=true;signed=true;let r=cv.getBoundingClientRect();ctx.beginPath();ctx.moveTo(e.clientX-r.left,e.clientY-r.top)};cv.onpointermove=e=>{if(draw){let r=cv.getBoundingClientRect();ctx.lineTo(e.clientX-r.left,e.clientY-r.top);ctx.stroke()}};window.onpointerup=()=>draw=false;$('#clearSig').onclick=()=>{ctx.clearRect(0,0,cv.width,cv.height);signed=false};
-function report(r){let rows=r.items.map((x,i)=>`<tr><td>${i+1}</td><td><b>${esc(x.title)}</b><br><small>${esc(x.desc)}</small>${x.note?`<br><b>Mangel: ${esc(x.note)}</b>`:''}${x.photo?`<br><img src="${x.photo}" style="max-width:220px;max-height:140px">`:''}</td><td>${x.status==='ok'?'i. O.':'MANGEL'}</td></tr>`).join('');return `<!doctype html><html lang="de"><meta charset="utf-8"><title>${esc(r.file)}</title><style>body{font:13px Arial;margin:24px;color:#152238}h1{margin-bottom:3px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #9aa7b8;padding:7px;vertical-align:top}th{background:#17243a;color:white}.result{padding:13px;border:3px solid ${r.ok?'#16865b':'#c7353e'};font-size:16px;font-weight:bold;margin:16px 0}.sig{height:65px}</style><small>${esc(r.company)}</small><h1>Tägliche Einsatzkontrolle Flurförderzeug</h1><p>Prüfprotokoll nach § 9 DGUV Vorschrift 68 ${r.training?'· SCHULUNGSMODUS':''}</p><p><b>Fahrzeug:</b> ${esc(r.vehicle.id)} · ${esc(r.vehicle.name)}<br><b>Seriennummer:</b> ${esc(r.vehicle.serial||'—')} · <b>Standort:</b> ${esc(r.vehicle.site||'—')}<br><b>Prüfer:</b> ${esc(r.inspector)} · <b>Zeit:</b> ${esc(r.datetime)} · <b>Betriebsstunden:</b> ${esc(r.hours||'—')}</p><table><tr><th>Nr.</th><th>Prüfpunkt</th><th>Ergebnis</th></tr>${rows}</table><div class="result">${r.ok?'FAHRZEUG EINSATZBEREIT · Keine erkennbaren Mängel festgestellt.':'FAHRZEUG NICHT EINSATZBEREIT · Sicherheitsrelevante Mängel unverzüglich melden.'}</div><p>Unterschrift Prüfer:</p><img class="sig" src="${r.signature}"><p><small>Protokoll-ID: ${r.id}</small></p></html>`}
-function fileFor(r){return new File([report(r)],r.file,{type:'text/html'})}function downloadFile(f){let a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-$('#finish').onclick=()=>{let v=currentVehicle(),manual=$('#manualVehicle').value.trim(),ins=$('#inspector').value.trim();if(settings.scanRequired&&!scanned)return alert('Diese Prüfung erfordert die Identifikation per QR-Scan.');if(!v&&selectedId==='__manual'&&manual)v={id:manual,name:'Manuell erfasst',serial:'',site:settings.site,type:'unbekannt'};if(!v)return alert('Bitte Fahrzeug wählen oder scannen.');if(!ins)return alert('Bitte Prüfer eintragen.');if(Object.values(state).some(x=>!x.status))return alert('Bitte alle Prüfpunkte bewerten.');let bad=Object.entries(state).filter(([,x])=>x.status==='bad');if(bad.some(([,x])=>!x.note.trim()))return alert('Jeder Mangel benötigt eine Beschreibung.');if(!signed)return alert('Bitte unterschreiben.');if($('#rememberInspector').checked)localStorage.setItem('ffz_inspector',ins);let dt=$('#datetime').value||now(),ok=!bad.length,status=ok?'IO':'MANGEL',date=dt.slice(0,10),file=`${date}_${v.id.replace(/[^\w-]/g,'_')}_DGUV68_${status}.html`;let r={id:'DGUV68-'+Date.now(),company:settings.company,vehicle:v,inspector:ins,datetime:dt,hours:$('#hours').value,ok,training:settings.training,signature:cv.toDataURL(),items:itemsFor(v).map(x=>({id:x[0],title:x[1],desc:x[2],...state[x[0]]})),file};records.unshift(r);save('ffz_records',records);bad.forEach(([id,x])=>defects.unshift({id:'M-'+Date.now()+'-'+id,vehicleId:v.id,vehicleName:v.name,item:id,description:x.note,photo:x.photo,reported:dt,reporter:ins,status:'open',resolved:null}));save('ffz_defects',defects);lastRecord=r;$('#exportPanel').classList.remove('hide');renderDashboard();alert(ok?'Prüfung gespeichert: Fahrzeug einsatzbereit.':'Prüfung gespeichert: Fahrzeug NICHT einsatzbereit. Mangel unverzüglich melden.')};
-$('#fixedUpload').onclick=()=>{if(!lastRecord)return;if(lastRecord.training)return alert('Im Schulungsmodus wird keine betriebliche Ablage angeboten.');if(!settings.upload)return alert('Bitte unter Einstellungen einen Upload-Link hinterlegen.');downloadFile(fileFor(lastRecord));setTimeout(()=>window.open(settings.upload,'_blank','noopener,noreferrer'),500)};$('#share').onclick=async()=>{if(!lastRecord)return;let f=fileFor(lastRecord);if(navigator.canShare?.({files:[f]})){try{return await navigator.share({title:'DGUV 68 Prüfprotokoll',files:[f]})}catch(e){if(e.name==='AbortError')return}}downloadFile(f)};$('#download').onclick=()=>lastRecord&&downloadFile(fileFor(lastRecord));$('#printReport').onclick=()=>{if(!lastRecord)return;let w=open();w.document.write(report(lastRecord));w.document.close();w.print()};
-function renderFleet(){$('#fleetList').innerHTML=fleet.map(v=>{let open=defects.filter(d=>d.vehicleId===v.id&&d.status==='open').length;return `<div class="vehicle ${open?'open-defect':''}"><div class="row spread"><b>${esc(v.id)}</b><span class="pill ${open?'badbg':'okbg'}">${open?open+' offen':'frei'}</span></div><h3>${esc(v.name)}</h3><small>S/N ${esc(v.serial||'—')} · ${esc(v.site||'—')} · ${esc(v.type)}</small><div class="row" style="margin-top:9px"><button class="secondary" onclick="editVehicle('${esc(v.id)}')">Bearbeiten</button><button class="danger" onclick="deleteVehicle('${esc(v.id)}')">Löschen</button></div></div>`}).join('')||'<p class="muted">Noch keine Fahrzeuge.</p>';fillSelects()}window.editVehicle=id=>{let v=fleet.find(x=>x.id===id);editingId=id;$('#fId').value=v.id;$('#fName').value=v.name;$('#fSerial').value=v.serial;$('#fSite').value=v.site;$('#fType').value=v.type;$('#fPower').value=v.power};window.deleteVehicle=id=>{if(confirm('Fahrzeug wirklich löschen?')){fleet=fleet.filter(x=>x.id!==id);save('ffz_fleet',fleet);renderFleet()}};$('#saveVehicle').onclick=()=>{let v={id:$('#fId').value.trim(),name:$('#fName').value.trim(),serial:$('#fSerial').value.trim(),site:$('#fSite').value.trim(),type:$('#fType').value,power:$('#fPower').value.trim()};if(!v.id||!v.name)return alert('ID und Bezeichnung sind Pflicht.');if(editingId)fleet=fleet.filter(x=>x.id!==editingId);if(fleet.some(x=>x.id===v.id))return alert('Fahrzeug-ID existiert bereits.');fleet.push(v);save('ffz_fleet',fleet);editingId=null;clearVehicleForm();renderFleet()};function clearVehicleForm(){['fId','fName','fSerial','fSite','fPower'].forEach(x=>$('#'+x).value='')}$('#cancelVehicle').onclick=()=>{editingId=null;clearVehicleForm()};
-function renderDefects(){let open=defects.filter(d=>d.status==='open');$('#defectList').innerHTML=open.map(d=>`<div class="item open-defect"><div class="row spread"><b>${esc(d.vehicleId)} · ${esc(d.vehicleName)}</b><span class="pill badbg">FAHRZEUG GESPERRT</span></div><p>${esc(d.description)}</p><small>Gemeldet: ${esc(d.reported)} · ${esc(d.reporter)}</small>${d.photo?`<br><img class="photo" src="${d.photo}">`:''}<div class="grid g3" style="margin-top:9px"><input id="by-${d.id}" placeholder="Behoben durch"><input id="note-${d.id}" placeholder="Bemerkung / Auftragsnummer"><button class="success" onclick="resolveDefect('${d.id}')">Mangel behoben</button></div></div>`).join('')||'<p class="muted">Keine offenen Mängel.</p>'}window.resolveDefect=id=>{let d=defects.find(x=>x.id===id),by=$('#by-'+CSS.escape(id)).value.trim(),note=$('#note-'+CSS.escape(id)).value.trim();if(!by)return alert('Bitte Name der bestätigenden Person eintragen.');d.status='resolved';d.resolved={date:now(),by,note};save('ffz_defects',defects);renderDefects();renderDashboard()};
-function renderDashboard(){let today=now().slice(0,10),open=defects.filter(x=>x.status==='open');$('#stVehicles').textContent=fleet.length;$('#stDefects').textContent=open.length;$('#stChecks').textContent=records.filter(x=>!x.training).length;$('#stToday').textContent=records.filter(x=>!x.training&&x.datetime.startsWith(today)).length;$('#dashFleet').innerHTML=fleet.map(v=>{let d=open.filter(x=>x.vehicleId===v.id).length,last=records.find(r=>r.vehicle.id===v.id&&!r.training);return `<div class="item ${d?'open-defect':''}"><div class="row spread"><b>${esc(v.id)} · ${esc(v.name)}</b><span class="pill ${d?'badbg':'okbg'}">${d?'GESPERRT':'kein offener Mangel'}</span></div><small>Letzte Prüfung: ${last?esc(last.datetime)+' · '+(last.ok?'i. O.':'Mangel'):'noch keine'}</small></div>`}).join('');$('#history').innerHTML=records.slice(0,10).map((r,i)=>`<div class="item"><div class="row spread"><b>${esc(r.vehicle.id)} · ${esc(r.vehicle.name)}</b><span class="pill ${r.ok?'okbg':'badbg'}">${r.ok?'i. O.':'MANGEL'}${r.training?' · SCHULUNG':''}</span></div><small>${esc(r.datetime)} · ${esc(r.inspector)}</small><br><button class="secondary" onclick="exportRecord(${i})">Exportieren</button></div>`).join('')||'<p class="muted">Noch keine Prüfungen.</p>'}window.exportRecord=i=>downloadFile(fileFor(records[i]));
-function makeQr(){let id=$('#labelVehicle').value,v=fleet.find(x=>x.id===id);if(!v)return null;if(typeof QRCode==='undefined')return alert('QR-Code-Modul nicht geladen.');$('#qrCode').innerHTML='';new QRCode($('#qrCode'),{text:v.id,width:220,height:220,correctLevel:QRCode.CorrectLevel.M});$('#labelTitle').textContent=v.name+' · '+v.id;$('#labelOut').classList.remove('hide');return v}$('#makeQr').onclick=makeQr;$('#printLabel').onclick=()=>{let v=makeQr();if(!v)return;setTimeout(()=>{let c=$('#qrCode canvas'),im=$('#qrCode img'),src=c?c.toDataURL():(im?im.src:null),w=open('','_blank');if(!w)return alert('Druckfenster blockiert.');w.document.write(`<!doctype html><html><meta charset="utf-8"><style>@page{size:101mm 54mm;margin:0}html,body{width:101mm;height:54mm;margin:0}.l{width:101mm;height:54mm;padding:4mm 5mm;box-sizing:border-box;display:grid;grid-template-columns:43mm 1fr;grid-template-rows:1fr auto;column-gap:5mm;align-items:center;font-family:Arial}.q{width:43mm;height:43mm;grid-row:1/3}.n{font-size:15pt;font-weight:bold;align-self:end}.i{font:12pt monospace;font-weight:bold;align-self:start}</style><div class="l"><img class="q" src="${src}"><div class="n">${esc(v.name)}</div><div class="i">${esc(v.id)}</div></div>`);w.document.close();setTimeout(()=>w.print(),300)},50)};
-function applySettings(){settings=load('ffz_settings',settings);$('#company').value=settings.company||'';$('#defaultSite').value=settings.site||'';$('#uploadLink').value=settings.upload||'';$('#scanRequired').checked=!!settings.scanRequired;$('#trainingMode').checked=!!settings.training;$('#trainingBanner').classList.toggle('hide',!settings.training);$('#fixedUpload').classList.toggle('hide',!!settings.training)}$('#saveSettings').onclick=()=>{let u=$('#uploadLink').value.trim();if(u&&!u.startsWith('https://'))return alert('Upload-Link muss mit https:// beginnen.');settings={company:$('#company').value.trim(),site:$('#defaultSite').value.trim(),upload:u,scanRequired:$('#scanRequired').checked,training:$('#trainingMode').checked};save('ffz_settings',settings);applySettings();$('#settingsMsg').textContent='Einstellungen gespeichert.'};$('#exportData').onclick=()=>downloadFile(new File([JSON.stringify({fleet,records,defects,settings},null,2)],'DGUV68_Datensicherung.json',{type:'application/json'}));
+function chooseVehicle(id,fromScan=false){selectedId=id;scanned=fromScan;$('#manualVehicle').classList.toggle('hide',id!=='__manual');let v=currentVehicle();$('#vehicleInfo').innerHTML=v?`S/N ${esc(v.serial||'—')} · ${esc(v.site||'kein Standort')} · ${esc(typeName(v.type))}`:'';$('#scanPill').textContent=fromScan?'Per QR identifiziert':id?'Ausgewählt':'Nicht identifiziert';$('#scanPill').className='tag '+(fromScan?'ok':id?'':'none');renderChecklist()}
+$('#vehicleSelect').onchange=e=>chooseVehicle(e.target.value,false);
+
+function renderChecklist(){let v=currentVehicle(),items=itemsFor(v);state={};items.forEach(x=>state[x[0]]={status:null,note:'',photo:''});$('#checkItems').innerHTML=items.map((x,i)=>`<div class="item" data-id="${x[0]}"><h3><span class="n">${i+1}</span><span class="t">${x[1]}</span></h3><p class="desc">${x[2]}</p><div class="choice"><button class="btn ok">${ic('check')}i. O.</button><button class="btn bad">${ic('x')}Mangel</button></div><div class="defectFields hide"><label>Mangelbeschreibung (Pflicht)</label><textarea class="note" rows="2"></textarea><label style="margin-top:12px">Foto</label><input class="photoInput" type="file" accept="image/*" capture="environment"><img class="photo hide" alt="Foto des Mangels"></div></div>`).join('');document.querySelectorAll('#checkItems .item').forEach(el=>{let id=el.dataset.id;el.querySelector('.ok').onclick=()=>setState(id,'ok',el);el.querySelector('.bad').onclick=()=>setState(id,'bad',el);el.querySelector('.note').oninput=e=>state[id].note=e.target.value;el.querySelector('.photoInput').onchange=e=>readPhoto(e,id,el)});updateStatus()}
+function readPhoto(e,id,el){let f=e.target.files[0];if(!f)return;let r=new FileReader;r.onload=()=>{state[id].photo=r.result;let im=el.querySelector('.photo');im.src=r.result;im.classList.remove('hide')};r.readAsDataURL(f)}
+function setState(id,status,el){state[id].status=status;el.querySelector('.ok').classList.toggle('on',status==='ok');el.querySelector('.bad').classList.toggle('on',status==='bad');el.classList.toggle('is-bad',status==='bad');el.querySelector('.defectFields').classList.toggle('hide',status!=='bad');updateStatus()}
+function updateStatus(){let a=Object.values(state),done=a.filter(x=>x.status).length,bad=a.filter(x=>x.status==='bad').length,el=$('#checkStatus');if(bad){el.className='status bad';el.innerHTML=`${ic('alert')}<span>Fahrzeug nicht einsatzbereit · ${plural(bad,'Mangel','Mängel')} · unverzüglich melden</span>`}else if(a.length&&done===a.length){el.className='status good';el.innerHTML=`${ic('check')}<span>Alle Prüfpunkte bewertet · keine Mängel festgestellt</span>`}else{el.className='status';el.innerHTML=`${ic('circle')}<span>Prüfung unvollständig · ${done} von ${a.length}</span>`}}
+
+$('#quickStart').onclick=()=>{quickItems=[...document.querySelectorAll('#checkItems .item')];if(!currentVehicle()&&selectedId!=='__manual')return alert('Bitte zuerst ein Fahrzeug wählen.');quickIndex=0;showQuick()};
+function showQuick(){if(quickIndex>=quickItems.length){$('#quickOverlay').classList.add('hide');return}let el=quickItems[quickIndex],v=currentVehicle();$('#qProgress').textContent=`Prüfpunkt ${quickIndex+1} von ${quickItems.length}`;$('#qVehicle').textContent=v?v.id:'';$('#qBar').style.transform=`scaleX(${quickIndex/quickItems.length})`;$('#qTitle').textContent=el.querySelector('h3 .t').textContent;$('#qDesc').textContent=el.querySelector('.desc').textContent;$('#quickOverlay').classList.remove('hide');$('#qOk').focus()}
+$('#qOk').onclick=()=>{let el=quickItems[quickIndex];setState(el.dataset.id,'ok',el);quickIndex++;showQuick()};
+$('#qBad').onclick=()=>{let el=quickItems[quickIndex];setState(el.dataset.id,'bad',el);$('#quickOverlay').classList.add('hide');el.scrollIntoView({behavior:'smooth',block:'center'});el.querySelector('.note').focus({preventScroll:true})};
+$('#qClose').onclick=()=>$('#quickOverlay').classList.add('hide');
+
+async function startScan(){if(!isSecureContext)return alert('Die Kamera benötigt HTTPS oder localhost.');if(!('BarcodeDetector'in window))return alert('Dieser Browser unterstützt den QR-Scanner nicht. Fahrzeug bitte aus der Liste wählen.');try{let det=new BarcodeDetector({formats:['qr_code']});stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});$('#video').srcObject=stream;await $('#video').play();$('#scanner').classList.remove('hide');timer=setInterval(async()=>{try{let r=await det.detect($('#video'));if(r.length){let id=r[0].rawValue.trim();let v=fleet.find(x=>x.id===id);if(!v){stopScan();return alert('QR-Code erkannt, aber das Fahrzeug ist nicht im Fuhrpark angelegt: '+id)}$('#vehicleSelect').value=id;chooseVehicle(id,true);stopScan();navigator.vibrate?.(100)}}catch{}},300)}catch(e){alert('Die Kamera konnte nicht gestartet werden: '+e.message)}}
+function stopScan(){clearInterval(timer);stream?.getTracks().forEach(t=>t.stop());stream=null;$('#scanner').classList.add('hide')}
+$('#scanBtn').onclick=startScan;$('#stopBtn').onclick=stopScan;
+
+/* Unterschrift. Die Fläche bekommt ihre Größe erst, wenn der Reiter sichtbar ist
+   (vorher ist sie 0 × 0 und es würde nichts gezeichnet). Bei Größenänderung bleibt eine
+   vorhandene Unterschrift erhalten. */
+const cv=$('#signature'),ctx=cv.getContext('2d');
+function penStyle(){ctx.lineWidth=2.5;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#111'}
+function sizeSig(){let r=cv.getBoundingClientRect(),d=devicePixelRatio||1,w=Math.round(r.width*d),h=Math.round(r.height*d);if(!w||!h||(cv.width===w&&cv.height===h))return;let old=signed&&cv.width&&cv.height?cv.toDataURL():null,ow=cv.width/d,oh=cv.height/d;cv.width=w;cv.height=h;ctx.setTransform(d,0,0,d,0,0);penStyle();if(old){let im=new Image;im.onload=()=>ctx.drawImage(im,0,0,ow,oh);im.src=old}}
+if('ResizeObserver'in window)new ResizeObserver(sizeSig).observe(cv);else addEventListener('resize',sizeSig);
+let draw=false;
+const pos=e=>{let r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.onpointerdown=e=>{sizeSig();draw=true;cv.setPointerCapture?.(e.pointerId);let[x,y]=pos(e);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+.1,y+.1);ctx.stroke();signed=true;cv.parentNode.querySelector('.sighint').classList.add('hide')};
+cv.onpointermove=e=>{if(!draw)return;let[x,y]=pos(e);ctx.lineTo(x,y);ctx.stroke()};
+window.onpointerup=()=>draw=false;
+function clearSignature(){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.restore();signed=false;cv.parentNode.querySelector('.sighint').classList.remove('hide')}
+$('#clearSig').onclick=clearSignature;
+
+function report(r){let rows=r.items.map((x,i)=>`<tr><td>${i+1}</td><td><b>${esc(x.title)}</b><br><small>${esc(x.desc)}</small>${x.note?`<br><b>Mangel: ${esc(x.note)}</b>`:''}${x.photo?`<br><img src="${x.photo}" style="max-width:220px;max-height:140px">`:''}</td><td>${x.status==='ok'?'i. O.':'Mangel'}</td></tr>`).join('');return `<!doctype html><html lang="de"><meta charset="utf-8"><title>${esc(r.file)}</title><style>body{font:13px/1.45 Arial,sans-serif;margin:24px;color:#1a1f27}h1{font-size:20px;margin:4px 0}table{width:100%;border-collapse:collapse;margin-top:16px}td,th{border:1px solid #b5bcc6;padding:8px;vertical-align:top;text-align:left}th{background:#eef0f3}.result{padding:12px 16px;border:2px solid ${r.ok?'#25784f':'#bf3b43'};color:${r.ok?'#1d5f3f':'#9c2f36'};font-size:15px;font-weight:bold;margin:16px 0}.sig{height:72px;border-bottom:1px solid #999}</style><small>${esc(r.company)}</small><h1>Tägliche Einsatzkontrolle Flurförderzeug</h1><p>Prüfprotokoll nach § 9 DGUV Vorschrift 68${r.training?' · Schulungsmodus':''}</p><p><b>Fahrzeug:</b> ${esc(r.vehicle.id)} · ${esc(r.vehicle.name)} · ${esc(typeName(r.vehicle.type))}<br><b>Seriennummer:</b> ${esc(r.vehicle.serial||'—')} · <b>Standort:</b> ${esc(r.vehicle.site||'—')}<br><b>Prüfer:</b> ${esc(r.inspector)} · <b>Zeit:</b> ${esc(fmtFull(r.datetime))} · <b>Betriebsstunden:</b> ${esc(r.hours||'—')}</p><table><tr><th>Nr.</th><th>Prüfpunkt</th><th>Ergebnis</th></tr>${rows}</table><div class="result">${r.ok?'Fahrzeug einsatzbereit · keine erkennbaren Mängel festgestellt':'Fahrzeug nicht einsatzbereit · sicherheitsrelevante Mängel unverzüglich melden'}</div><p>Unterschrift Prüfer:</p><img class="sig" src="${r.signature}" alt="Unterschrift"><p><small>Protokoll-ID: ${esc(r.id)}</small></p></html>`}
+function fileFor(r){return new File([report(r)],r.file,{type:'text/html'})}
+function downloadFile(f){let a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+
+$('#finish').onclick=()=>{let v=currentVehicle(),manual=$('#manualVehicle').value.trim(),ins=$('#inspector').value.trim();if(settings.scanRequired&&!scanned)return alert('Diese Prüfung erfordert die Identifikation per QR-Scan.');if(!v&&selectedId==='__manual'&&manual)v={id:manual,name:'Manuell erfasst',serial:'',site:settings.site,type:'unbekannt'};if(!v)return alert('Bitte Fahrzeug wählen oder scannen.');if(!ins)return alert('Bitte Prüfer eintragen.');if(Object.values(state).some(x=>!x.status))return alert('Bitte alle Prüfpunkte bewerten.');let bad=Object.entries(state).filter(([,x])=>x.status==='bad');if(bad.some(([,x])=>!x.note.trim()))return alert('Jeder Mangel benötigt eine Beschreibung.');if(!signed)return alert('Bitte unterschreiben.');if($('#rememberInspector').checked)localStorage.setItem('ffz_inspector',ins);else localStorage.removeItem('ffz_inspector');let dt=$('#datetime').value||now(),ok=!bad.length,status=ok?'IO':'MANGEL',date=dt.slice(0,10),file=`${date}_${v.id.replace(/[^\w-]/g,'_')}_DGUV68_${status}.html`;let r={id:'DGUV68-'+Date.now(),company:settings.company,vehicle:v,inspector:ins,datetime:dt,hours:$('#hours').value,ok,training:settings.training,signature:cv.toDataURL(),items:itemsFor(v).map(x=>({id:x[0],title:x[1],desc:x[2],...state[x[0]]})),file};records.unshift(r);save('ffz_records',records);if(!settings.training)bad.forEach(([id,x])=>defects.unshift({id:'M-'+Date.now()+'-'+id,vehicleId:v.id,vehicleName:v.name,item:id,description:x.note,photo:x.photo,reported:dt,reporter:ins,status:'open',resolved:null}));save('ffz_defects',defects);lastRecord=r;$('#exportPanel').classList.remove('hide');$('#exportPanel').scrollIntoView({behavior:'smooth',block:'center'});renderDashboard();alert(ok?'Prüfung gespeichert. Fahrzeug einsatzbereit.':'Prüfung gespeichert. Fahrzeug nicht einsatzbereit, Mangel unverzüglich melden.')};
+$('#fixedUpload').onclick=()=>{if(!lastRecord)return;if(lastRecord.training)return alert('Im Schulungsmodus wird keine betriebliche Ablage angeboten.');if(!settings.upload)return alert('Bitte unter Einstellungen einen Upload-Link hinterlegen.');downloadFile(fileFor(lastRecord));setTimeout(()=>window.open(settings.upload,'_blank','noopener,noreferrer'),500)};
+$('#share').onclick=async()=>{if(!lastRecord)return;let f=fileFor(lastRecord);if(navigator.canShare?.({files:[f]})){try{return await navigator.share({title:'DGUV 68 Prüfprotokoll',files:[f]})}catch(e){if(e.name==='AbortError')return}}downloadFile(f)};
+$('#download').onclick=()=>lastRecord&&downloadFile(fileFor(lastRecord));
+$('#printReport').onclick=()=>{if(!lastRecord)return;let w=open();if(!w)return alert('Druckfenster wurde blockiert.');w.document.write(report(lastRecord));w.document.close();w.print()};
+
+function renderFleet(){$('#fleetList').innerHTML=fleet.map(v=>{let open=defects.filter(d=>d.vehicleId===v.id&&d.status==='open').length;return `<div class="vehicle ${open?'blocked':''}"><div class="top"><span class="plate-id">${esc(v.id)}</span>${open?`<span class="tag bad">${plural(open,'offener Mangel','offene Mängel')}</span>`:'<span class="tag ok">Frei</span>'}</div><div class="vname">${esc(v.name)}</div><div class="meta">S/N ${esc(v.serial||'—')} · ${esc(v.site||'—')} · ${esc(typeName(v.type))}</div><div class="row" style="margin-top:12px"><button class="btn secondary" onclick="editVehicle('${esc(v.id)}')">Bearbeiten</button><button class="btn ghost warn" onclick="deleteVehicle('${esc(v.id)}')">Löschen</button></div></div>`}).join('')||'<p class="empty">Noch keine Fahrzeuge angelegt</p>';fillSelects()}
+window.editVehicle=id=>{let v=fleet.find(x=>x.id===id);editingId=id;$('#fId').value=v.id;$('#fName').value=v.name;$('#fSerial').value=v.serial;$('#fSite').value=v.site;$('#fType').value=v.type;$('#fPower').value=v.power;$('#fleetFormTitle').textContent='Fahrzeug bearbeiten · '+v.id;scrollTo({top:0,behavior:'smooth'});$('#fName').focus({preventScroll:true})};
+window.deleteVehicle=id=>{if(confirm('Fahrzeug '+id+' wirklich löschen?')){fleet=fleet.filter(x=>x.id!==id);save('ffz_fleet',fleet);renderFleet()}};
+$('#saveVehicle').onclick=()=>{let v={id:$('#fId').value.trim(),name:$('#fName').value.trim(),serial:$('#fSerial').value.trim(),site:$('#fSite').value.trim(),type:$('#fType').value,power:$('#fPower').value.trim()};if(!v.id||!v.name)return alert('ID und Bezeichnung sind Pflichtfelder.');let rest=editingId?fleet.filter(x=>x.id!==editingId):fleet;if(rest.some(x=>x.id===v.id))return alert('Diese Fahrzeug-ID existiert bereits.');fleet=[...rest,v];save('ffz_fleet',fleet);editingId=null;clearVehicleForm();renderFleet()};
+function clearVehicleForm(){['fId','fName','fSerial','fSite','fPower'].forEach(x=>$('#'+x).value='');$('#fleetFormTitle').textContent='Fahrzeug-Stammdaten'}
+$('#cancelVehicle').onclick=()=>{editingId=null;clearVehicleForm()};
+
+function renderDefects(){let open=defects.filter(d=>d.status==='open');$('#defectList').innerHTML=open.map(d=>`<div class="vrow defect blocked"><div class="top"><div class="row" style="gap:12px"><span class="plate-id">${esc(d.vehicleId)}</span><span class="vname">${esc(d.vehicleName)}</span></div><span class="tag bad">Fahrzeug gesperrt</span></div><p>${esc(d.description)}</p><div class="meta">Gemeldet ${esc(fmt(d.reported))} · ${esc(d.reporter)}</div>${d.photo?`<img class="photo" src="${d.photo}" alt="Foto des Mangels">`:''}<div class="resolve"><input id="by-${d.id}" placeholder="Behoben durch" aria-label="Behoben durch"><input id="note-${d.id}" placeholder="Bemerkung oder Auftragsnummer" aria-label="Bemerkung oder Auftragsnummer"><button class="btn secondary" onclick="resolveDefect('${d.id}')">${ic('check')}Mangel behoben</button></div></div>`).join('')||'<p class="empty">Keine offenen Mängel</p>'}
+window.resolveDefect=id=>{let d=defects.find(x=>x.id===id),by=$('#by-'+CSS.escape(id)).value.trim(),note=$('#note-'+CSS.escape(id)).value.trim();if(!by)return alert('Bitte den Namen der bestätigenden Person eintragen.');d.status='resolved';d.resolved={date:now(),by,note};save('ffz_defects',defects);renderDefects();renderDashboard()};
+
+function renderDashboard(){let today=now().slice(0,10),open=defects.filter(x=>x.status==='open'),real=records.filter(x=>!x.training),checkedToday=new Set(real.filter(x=>x.datetime.startsWith(today)).map(x=>x.vehicle.id));$('#stVehicles').textContent=fleet.length;$('#stDefects').textContent=open.length;$('#stDefects').classList.toggle('alarm',open.length>0);$('#stChecks').textContent=real.length;$('#stToday').textContent=fleet.filter(v=>checkedToday.has(v.id)).length;$('#stTodayOf').textContent=fleet.length?'von '+fleet.length:'';
+$('#dashFleet').innerHTML=fleet.map(v=>{let d=open.filter(x=>x.vehicleId===v.id).length,last=real.find(r=>r.vehicle.id===v.id);return `<div class="vrow ${d?'blocked':''}"><span class="plate-id">${esc(v.id)}</span><div><div class="vname">${esc(v.name)}</div><div class="meta">${last?'Letzte Prüfung '+esc(fmt(last.datetime))+' · '+(last.ok?'i. O.':'Mangel'):'Noch nicht geprüft'}</div></div>${d?'<span class="tag bad">Gesperrt</span>':'<span class="tag ok">Frei</span>'}</div>`}).join('')||'<p class="empty">Noch keine Fahrzeuge angelegt</p>';
+$('#history').innerHTML=records.slice(0,10).map((r,i)=>`<div class="vrow hrow"><span class="plate-id">${esc(r.vehicle.id)}</span><div><div class="vname">${esc(r.vehicle.name)}</div><div class="meta">${esc(fmt(r.datetime))} · ${esc(r.inspector)}</div></div><span class="tag ${r.training?'train':r.ok?'ok':'bad'}">${r.training?'Schulung · ':''}${r.ok?'i. O.':'Mangel'}</span><button class="btn ghost icon-btn" title="Protokoll exportieren" aria-label="Protokoll exportieren" onclick="exportRecord(${i})">${ic('download')}</button></div>`).join('')||'<p class="empty">Noch keine Prüfungen</p>'}
+window.exportRecord=i=>{let r=records[i];if(!r.items?.length)return alert('Für diesen Eintrag liegt kein vollständiges Protokoll vor.');downloadFile(fileFor(r))};
+
+function makeQr(){let id=$('#labelVehicle').value,v=fleet.find(x=>x.id===id);if(!v){alert('Bitte ein Fahrzeug wählen.');return null}if(typeof QRCode==='undefined'){alert('Das QR-Code-Modul ist nicht geladen. Internetverbindung prüfen und neu laden.');return null}$('#qrCode').innerHTML='';new QRCode($('#qrCode'),{text:v.id,width:256,height:256,correctLevel:QRCode.CorrectLevel.M});$('#labelTitle').textContent=v.name;$('#labelId').textContent=v.id;$('#labelOut').classList.remove('hide');return v}
+$('#makeQr').onclick=makeQr;
+$('#printLabel').onclick=()=>{let v=makeQr();if(!v)return;setTimeout(()=>{let c=$('#qrCode canvas'),im=$('#qrCode img'),src=c?c.toDataURL():(im?im.src:null),w=open('','_blank');if(!w)return alert('Druckfenster wurde blockiert.');w.document.write(`<!doctype html><html><meta charset="utf-8"><style>@page{size:101mm 54mm;margin:0}html,body{width:101mm;height:54mm;margin:0}.l{width:101mm;height:54mm;padding:4mm 5mm;box-sizing:border-box;display:grid;grid-template-columns:43mm 1fr;grid-template-rows:1fr auto;column-gap:5mm;align-items:center;font-family:Arial}.q{width:43mm;height:43mm;grid-row:1/3}.n{font-size:15pt;font-weight:bold;align-self:end}.i{font:12pt monospace;font-weight:bold;align-self:start}</style><div class="l"><img class="q" src="${src}"><div class="n">${esc(v.name)}</div><div class="i">${esc(v.id)}</div></div>`);w.document.close();setTimeout(()=>w.print(),300)},50)};
+
+function applySettings(){settings=load('ffz_settings',settings);$('#company').value=settings.company||'';$('#defaultSite').value=settings.site||'';$('#uploadLink').value=settings.upload||'';$('#scanRequired').checked=!!settings.scanRequired;$('#trainingMode').checked=!!settings.training;$('#trainingBanner').classList.toggle('hide',!settings.training);$('#fixedUpload').classList.toggle('hide',!!settings.training)}
+$('#saveSettings').onclick=()=>{let u=$('#uploadLink').value.trim();if(u&&!u.startsWith('https://'))return alert('Der Upload-Link muss mit https:// beginnen.');settings={company:$('#company').value.trim(),site:$('#defaultSite').value.trim(),upload:u,scanRequired:$('#scanRequired').checked,training:$('#trainingMode').checked};save('ffz_settings',settings);applySettings();$('#settingsMsg').textContent='Einstellungen gespeichert'};
+$('#exportData').onclick=()=>downloadFile(new File([JSON.stringify({fleet,records,defects,settings},null,2)],'DGUV68_Datensicherung_'+now().slice(0,10)+'.json',{type:'application/json'}));
+
 $('#datetime').value=now();$('#inspector').value=localStorage.getItem('ffz_inspector')||'';$('#rememberInspector').checked=!!$('#inspector').value;applySettings();fillSelects();renderChecklist();renderDashboard();
-</script></body></html>
+
+/* Offline-Betrieb: sw.js war vorhanden, wurde aber nie angemeldet */
+if('serviceWorker'in navigator&&isSecureContext&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
